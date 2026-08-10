@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="I GUESS SO">
+<meta name="theme-color" content="#E9E9EE">
+<title>I GUESS SO check list</title>
+<style>
+:root{--bg:#E9E9EE;--card:rgba(255,255,255,.88);--ink:#1C1C1E;--sub:#8E8E93;--hair:rgba(60,60,67,.13);--blue:#0A84FF;--red:#FF3B30;--black:#1C1C1E}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{min-height:100vh;padding:28px 14px 60px;background:radial-gradient(circle at 15% 0%,#F5F0FF 0%,transparent 45%),radial-gradient(circle at 100% 10%,#EAF5FF 0%,transparent 40%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#app{width:100%;max-width:430px;margin:auto}.header{padding:4px 6px 18px}.title{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px}.pill{display:inline-flex;gap:6px;background:var(--card);padding:6px 12px;border-radius:999px;font-size:12.5px;color:var(--sub);font-weight:600}
+.section{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em;margin:22px 8px 8px}
+.datebar{display:flex;background:var(--black);border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.18)}.datebar button{width:52px;border:0;background:none;color:#fff;font-size:30px;cursor:pointer}.datecenter{flex:1;text-align:center;padding:12px;border-left:1px solid #ffffff1f;border-right:1px solid #ffffff1f}.date{color:#fff;font-size:16px;font-weight:700}.wd{color:#ffffff80;font-size:11px;margin-top:3px}.today{display:inline-block;margin-top:3px;color:#0A84FF;background:#0A84FF2e;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700}
+.card{background:var(--card);border:1px solid #ffffff99;border-radius:20px;box-shadow:0 1px 3px #0000000d;backdrop-filter:blur(20px)}
+.calendar{padding:14px}.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.calhead button{border:0;background:#7878801f;width:28px;height:28px;border-radius:8px;font-size:17px}.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calwd{text-align:center;color:var(--sub);font-size:10px;font-weight:700;padding-bottom:4px}.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:12px;font-weight:700;background:#7878800f;position:relative;cursor:pointer}.blank{background:none}.disabled{opacity:.25;cursor:default}.future{color:var(--ink)}.done{background:var(--blue);color:#fff}.undone{background:var(--red);color:#fff}.selected{box-shadow:inset 0 0 0 2px var(--ink)}.legend{display:flex;gap:14px;margin-top:12px;color:var(--sub);font-size:11px}.legend span{display:flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:3px}
+.ddays{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.ddays::-webkit-scrollbar{display:none}.dday{flex:0 0 104px;text-align:center;padding:14px 10px}.dday .name{height:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--sub);font-size:11px;font-weight:700}.dday .num{font-size:22px;font-weight:800;margin:6px 0 4px}.dday .date{font-size:10px;color:var(--sub)}
+.weatherrow{display:flex;gap:10px}.weather{flex:1;padding:14px 16px}.wlabel{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px}.tag{font-size:9px;color:var(--sub);background:#7878801f;padding:2px 6px;border-radius:6px}.wvalue{font-size:27px;font-weight:800}.status{text-align:center;color:var(--sub);font-size:10px;min-height:16px;margin-top:6px}
+.list{overflow:hidden}.row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--hair)}.row:last-child{border-bottom:0}.rowtext{font-size:15px;font-weight:600}.row.done .rowtext{text-decoration:line-through;color:var(--sub);opacity:.7}.left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}.check{width:25px;height:25px;border:2px solid #C7C7CC;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}.check.on{background:var(--blue);border-color:var(--blue)}.check svg{width:13px;stroke:#fff;stroke-width:3;fill:none;display:none}.check.on svg{display:block}.progress{padding:11px 16px;background:#78788014;color:var(--sub);font-size:12px;font-weight:600}
+.add{display:flex;gap:8px;padding:12px}.add input{flex:1;border:1px solid var(--hair);background:#78788014;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;outline:0}.add button{width:40px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:22px}.del{border:0;background:none;color:var(--sub);font-size:20px;padding:4px 6px}.empty{text-align:center;padding:18px;color:var(--sub);font-size:13px}footer{text-align:center;color:var(--sub);font-size:11px;margin-top:30px}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="header"><p class="title">I GUESS SO check list</p><span class="pill">📅 <b>2026.08.11</b> – <b>2026.09.30</b></span></div>
+
+<div class="datebar"><button id="prev">‹</button><div class="datecenter"><div class="date" id="dateText">2026.08.11</div><div class="wd" id="wdText">화요일</div><span class="today" id="today">오늘</span></div><button id="next">›</button></div>
+
+<div class="section">캘린더</div>
+<div class="card calendar"><div class="calhead"><button id="calPrev">‹</button><b id="calTitle">2026.08</b><button id="calNext">›</button></div><div class="calgrid" id="calendar"></div><div class="legend"><span><i class="dot" style="background:var(--blue)"></i>완료</span><span><i class="dot" style="background:var(--red)"></i>미완료</span><span><i class="dot" style="background:#7878802e"></i>예정</span></div></div>
+
+<div class="section">D-DAY</div><div class="ddays" id="ddays"></div>
+
+<div class="section">오늘의 날씨</div>
+<div class="weatherrow"><div class="card weather"><div class="wlabel">기온 <span class="tag" id="tempTag"></span></div><div class="wvalue"><input id="temp" type="number" step=".1" placeholder="—" style="width:75%;border:0;background:none;outline:0;font:inherit;color:inherit">°C</div></div><div class="card weather"><div class="wlabel">체감 온도 <span class="tag" id="feelTag"></span></div><div class="wvalue"><input id="feel" type="number" step=".1" placeholder="—" style="width:75%;border:0;background:none;outline:0;font:inherit;color:inherit">°C</div></div></div>
+<div class="status" id="status"></div>
+
+<div class="section">체크리스트</div><div class="card list" id="list"></div><div class="progress" id="progress"></div>
+
+<div class="section">추가 투두</div><div class="card list"><div id="custom"></div><div class="add"><input id="todoInput" maxlength="60" placeholder="할 일 추가하기"><button id="add">+</button></div></div>
+<footer>날짜를 넘기며 지난 기록도 자유롭게 수정할 수 있어요</footer>
+</div>
+
+<script>
+(function(){
+const START=new Date(2026,7,11),END=new Date(2026,8,30);
+const ITEMS=[['eng','영어_듀오링고'],['toeic','토익 1회독'],['news','뉴스 기사 한 건'],['cert','자격증_1회독'],['read','독서'],['cn','외국어_듀오링고 중국어'],['es','듀오링고 스페인어']];
+const DDAY=[['SQL',new Date(2026,7,22)],['AICE',new Date(2026,7,26)],['컴활',new Date(2026,8,11)],['',new Date(2037,1,16)]];
+const DAYS=['일','월','화','수','목','금','토'];
+const today=new Date();today.setHours(0,0,0,0);
+let selected=new Date(Math.max(START.getTime(),Math.min(END.getTime(),today.getTime())));
+let month=new Date(selected.getFullYear(),selected.getMonth(),1);
+let data={},map={};
+
+function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function disp(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
+function empty(){return {items:{},weather:{temp:'',feel:''},custom:[]}}
+function load(k){try{return JSON.parse(localStorage.getItem('day:'+k))||empty()}catch(e){return empty()}}
+function save(){try{localStorage.setItem('day:'+key(selected),JSON.stringify(data))}catch(e){}}
+function complete(d){return ITEMS.every(x=>d.items&&d.items[x[0]])}
+function loadMap(){map={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k&&k.indexOf('day:')===0){try{map[k.slice(4)]=complete(JSON.parse(localStorage.getItem(k)))}catch(e){}}}}
+
+function renderNav(){
+dateText.textContent=disp(selected);wdText.textContent=DAYS[selected.getDay()]+'요일';today.style.display=selected.getTime()===todayDate().getTime()?'inline-block':'none';
+prev.disabled=selected.getTime()<=START.getTime();next.disabled=selected.getTime()>=END.getTime()
+}
+function todayDate(){let d=new Date();d.setHours(0,0,0,0);return d}
+
+function renderCal(){
+calTitle.textContent=month.getFullYear()+'.'+String(month.getMonth()+1).padStart(2,'0');
+let first=new Date(month.getFullYear(),month.getMonth(),1).getDay(),n=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(),h=DAYS.map(x=>'<div class="calwd">'+x+'</div>').join('');
+for(let i=0;i<first;i++)h+='<div class="cell blank"></div>';
+for(let i=1;i<=n;i++){let d=new Date(month.getFullYear(),month.getMonth(),i),k=key(d),c='cell';
+if(d<START||d>END)c+=' disabled';else if(d>today)c+=' future';else c+=map[k]?' done':' undone';
+if(d.getTime()===selected.getTime())c+=' selected';h+='<div class="'+c+'" data-k="'+(d>=START&&d<=END?k:'')+'">'+i+'</div>'}
+calendar.innerHTML=h;
+calendar.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>go(new Date(...x.dataset.k.split('-').map((v,i)=>i==1?+v-1:+v))))
+}
+function renderDdays(){
+let arr=DDAY.filter(x=>x[1]>=today).sort((a,b)=>a[1]-b[1]);
+ddays.innerHTML=arr.map(x=>{let n=Math.round((x[1]-today)/86400000);return '<div class="card dday"><div class="name">'+(x[0]||'&nbsp;')+'</div><div class="num" style="color:'+(n<=30?'var(--red)':'var(--ink)')+'">'+(n===0?'D-DAY':'D-'+n)+'</div><div class="date">'+disp(x[1])+'</div></div>'}).join('')
+}
+function renderWeather(){temp.value=data.weather.temp||'';feel.value=data.weather.feel||'';tempTag.textContent=selected.getTime()===today.getTime()?'자동':'';feelTag.textContent=selected.getTime()===today.getTime()?'자동':''}
+function renderList(){
+list.innerHTML=ITEMS.map(x=>'<div class="row '+(data.items[x[0]]?'done':'')+'"><span class="rowtext">'+x[1]+'</span><div class="check '+(data.items[x[0]]?'on':'')+'" data-id="'+x[0]+'"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></div></div>').join('');
+list.querySelectorAll('[data-id]').forEach(x=>x.onclick=()=>{data.items[x.dataset.id]=!data.items[x.dataset.id];save();loadMap();renderList();renderProgress();renderCal()})
+}
+function renderProgress(){progress.textContent=ITEMS.filter(x=>data.items[x[0]]).length+' / '+ITEMS.length+' 완료'}
+function renderCustom(){
+if(!data.custom.length){custom.innerHTML='<div class="empty">추가한 할 일이 없어요</div>';return}
+custom.innerHTML=data.custom.map(x=>'<div class="row '+(x.done?'done':'')+'"><div class="left" data-c="'+x.id+'"><div class="check '+(x.done?'on':'')+'"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></div><span class="rowtext">'+esc(x.text)+'</span></div><button class="del" data-del="'+x.id+'">×</button></div>').join('');
+custom.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{let a=data.custom.find(y=>y.id===x.dataset.c);a.done=!a.done;save();renderCustom()});
+custom.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{data.custom=data.custom.filter(y=>y.id!==x.dataset.del);save();renderCustom()})
+}
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+async function weather(){
+if(selected.getTime()!==today.getTime())return;
+status.textContent='실시간 날씨 불러오는 중…';
+try{let r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,apparent_temperature&timezone=Asia%2FSeoul',{cache:'no-store'});let j=await r.json();data.weather.temp=Math.round(j.current.temperature_2m*10)/10;data.weather.feel=Math.round(j.current.apparent_temperature*10)/10;save();renderWeather();status.textContent='서울 기준 · 현재 날씨'}catch(e){status.textContent='날씨 자동 조회 실패 · 직접 입력 가능'}}
+function go(d){
+if(d<START)d=new Date(START);if(d>END)d=new Date(END);selected=new Date(d);
+month=new Date(selected.getFullYear(),selected.getMonth(),1);data=load(key(selected));if(!data.items)data.items={};if(!data.weather)data.weather={temp:'',feel:''};if(!data.custom)data.custom=[];
+renderNav();renderCal();renderWeather();renderList();renderProgress();renderCustom();status.textContent='';weather()
+}
+prev.onclick=()=>{let d=new Date(selected);d.setDate(d.getDate()-1);go(d)}
+next.onclick=()=>{let d=new Date(selected);d.setDate(d.getDate()+1);go(d)}
+calPrev.onclick=()=>{if(month.getTime()>new Date(2026,7,1).getTime()){month=new Date(month.getFullYear(),month.getMonth()-1,1);renderCal()}}
+calNext.onclick=()=>{if(month.getTime()<new Date(2026,8,1).getTime()){month=new Date(month.getFullYear(),month.getMonth()+1,1);renderCal()}}
+temp.oninput=()=>{data.weather.temp=temp.value;save()};feel.oninput=()=>{data.weather.feel=feel.value;save()}
+add.onclick=()=>{let t=todoInput.value.trim();if(!t)return;data.custom.push({id:Date.now().toString(36),text:t,done:false});todoInput.value='';save();renderCustom()}
+todoInput.onkeydown=e=>{if(e.key==='Enter')add.click()}
+loadMap();renderDdays();go(selected);
+})();
+</script>
+</body>
+</html>
