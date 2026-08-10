@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="I GUESS SO">
+<meta name="theme-color" content="#E9E9EE">
+<title>I GUESS SO check list</title>
+<style>
+:root{--bg:#e9e9ee;--card:rgba(255,255,255,.9);--ink:#1c1c1e;--sub:#8e8e93;--line:#3c3c4321;--blue:#0a84ff;--red:#ff3b30}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 14px 60px;background:radial-gradient(circle at 15% 0,#f5f0ff,transparent 45%),radial-gradient(circle at 100% 10%,#eaf5ff,transparent 40%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink)}
+#app{max-width:430px;margin:auto}.title{font-size:26px;font-weight:800;margin:0 0 8px}.period{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--card);font-size:12px;color:var(--sub);font-weight:600}
+.section{margin:22px 8px 8px;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em}
+.datebar{display:flex;background:#1c1c1e;border-radius:18px;overflow:hidden;color:white}.datebar button{width:52px;border:0;background:none;color:white;font-size:30px}.datebar button:disabled{opacity:.25}.datecenter{flex:1;text-align:center;padding:12px;border-left:1px solid #fff2;border-right:1px solid #fff2}.date{font-size:16px;font-weight:700}.wd{font-size:11px;color:#fff8;margin-top:2px}.badge{display:inline-block;margin-top:3px;background:#0a84ff33;color:#0a84ff;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700}
+.card{background:var(--card);border:1px solid #fff9;border-radius:20px;box-shadow:0 1px 3px #0000000d}.calendar{padding:14px}.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.calhead button{border:0;border-radius:8px;background:#7878801f;width:28px;height:28px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;color:var(--sub);font-size:10px;font-weight:700;padding-bottom:4px}.day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#7878800f;font-size:12px;font-weight:700;cursor:pointer}.blank{background:none}.disabled{opacity:.25;cursor:default}.future{background:#7878800f!important}.done{background:var(--blue);color:white}.undone{background:var(--red);color:white}.selected{box-shadow:inset 0 0 0 2px var(--ink)}
+.legend{display:flex;gap:14px;margin-top:12px;color:var(--sub);font-size:11px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.ddays{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px}.ddays::-webkit-scrollbar{display:none}.dday{min-width:104px;padding:14px 10px;text-align:center}.dday .name{font-size:11px;color:var(--sub);font-weight:700}.dday .num{font-size:22px;font-weight:800;margin:6px 0 4px}.dday .small{font-size:10px;color:var(--sub)}
+.weatherrow{display:flex;gap:10px}.weather{flex:1;padding:14px 16px}.wlabel{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}.tag{font-size:9px;color:var(--sub);background:#7878801f;padding:2px 6px;border-radius:6px}.weather input{width:78%;border:0;background:none;outline:0;font:800 26px inherit;color:var(--ink)}.unit{font-size:16px;font-weight:700;color:var(--sub)}.weather-status{text-align:center;color:var(--sub);font-size:10px;min-height:16px;margin-top:6px}
+.list{overflow:hidden}.row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.left{display:flex;align-items:center;gap:12px;min-width:0}.text{font-size:15px;font-weight:600}.completed .text{color:var(--sub);text-decoration:line-through;opacity:.7}.check{width:25px;height:25px;border:2px solid #c7c7cc;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;flex:none}.check.on{background:var(--blue);border-color:var(--blue)}.check svg{display:none;width:13px;height:13px;stroke:white;stroke-width:3;fill:none}.check.on svg{display:block}.progress{padding:11px 16px;background:#78788014;color:var(--sub);font-size:12px;font-weight:600}.add{display:flex;gap:8px;padding:12px}.add input{flex:1;border:1px solid var(--line);background:#7878800f;border-radius:12px;padding:10px 12px;font-size:14px;outline:0}.add button{width:40px;border:0;border-radius:12px;background:var(--blue);color:white;font-size:22px}.delete{border:0;background:none;color:var(--sub);font-size:20px}.empty{text-align:center;padding:18px;color:var(--sub);font-size:13px}footer{text-align:center;color:var(--sub);font-size:11px;margin-top:30px}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1 class="title">I GUESS SO check list</h1><span class="period">📅 <b>2026.08.11</b> – <b>2026.09.30</b></span></header>
+
+<div class="datebar"><button id="prev">‹</button><div class="datecenter"><div id="date"></div><div id="wd" class="wd"></div><span id="today" class="badge" style="display:none">오늘</span></div><button id="next">›</button></div>
+
+<div class="section">캘린더</div>
+<div class="card calendar"><div class="calhead"><button id="cmPrev">‹</button><b id="cmTitle"></b><button id="cmNext">›</button></div><div id="cal" class="grid"></div><div class="legend"><span><i style="background:var(--blue)"></i>완료</span><span><i style="background:var(--red)"></i>미완료</span><span><i style="background:#7878802e"></i>예정</span></div></div>
+
+<div class="section">D-DAY</div><div id="ddays" class="ddays"></div>
+
+<div class="section">오늘의 날씨</div>
+<div class="weatherrow"><div class="card weather"><div class="wlabel">기온 <span id="tempTag" class="tag"></span></div><input id="temp" type="number" step=".1" placeholder="—"><span class="unit">°C</span></div><div class="card weather"><div class="wlabel">체감 온도 <span id="feelTag" class="tag"></span></div><input id="feel" type="number" step=".1" placeholder="—"><span class="unit">°C</span></div></div>
+<div id="weatherStatus" class="weather-status"></div>
+
+<div class="section">체크리스트</div><div id="list" class="card list"></div><div id="progress" class="progress"></div>
+
+<div class="section">추가 투두</div><div class="card list"><div id="custom"></div><div class="add"><input id="todo" maxlength="60" placeholder="할 일 추가하기"><button id="add">+</button></div></div>
+<footer>날짜를 넘기며 지난 기록도 자유롭게 수정할 수 있어요</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var START=new Date(2026,7,11), END=new Date(2026,8,30);
+var ITEMS=[
+{id:"eng",label:"영어_듀오링고"},{id:"toeic",label:"토익 1회독"},{id:"news",label:"뉴스 기사 한 건"},
+{id:"cert",label:"자격증_1회독"},{id:"reading",label:"독서"},{id:"cn",label:"외국어_듀오링고 중국어"},{id:"es",label:"듀오링고 스페인어"}
+];
+var DDAY=[{label:"SQL",date:new Date(2026,7,22)},{label:"AICE",date:new Date(2026,7,26)},{label:"컴활",date:new Date(2026,8,11)},{label:"",date:new Date(2037,1,16)}];
+var WD=["일","월","화","수","목","금","토"];
+var now=new Date(); now.setHours(0,0,0,0);
+var selected=new Date(Math.max(START.getTime(),Math.min(END.getTime(),now.getTime())));
+var month=new Date(selected.getFullYear(),selected.getMonth(),1);
+var data={items:{},weather:{temp:"",feel:""},custom:[]};
+var completion={};
+
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function showDate(d){return d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0")}
+function empty(){return {items:{},weather:{temp:"",feel:""},custom:[]}}
+function load(k){try{return JSON.parse(localStorage.getItem("day:"+k))||empty()}catch(e){return empty()}}
+function save(){try{localStorage.setItem("day:"+key(selected),JSON.stringify(data))}catch(e){}}
+function isComplete(d){for(var i=0;i<ITEMS.length;i++){if(!d.items[ITEMS[i].id])return false}return true}
+function loadCompletion(){completion={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("day:")===0){var d=JSON.parse(localStorage.getItem(k));completion[k.slice(4)]=isComplete(d)}}}catch(e){}}
+
+function renderDate(){
+document.getElementById("date").textContent=showDate(selected);
+document.getElementById("wd").textContent=WD[selected.getDay()]+"요일";
+document.getElementById("today").style.display=selected.getTime()===now.getTime()?"inline-block":"none";
+document.getElementById("prev").disabled=selected.getTime()<=START.getTime();
+document.getElementById("next").disabled=selected.getTime()>=END.getTime();
+}
+function renderCalendar(){
+var y=month.getFullYear(),m=month.getMonth(),html="";
+document.getElementById("cmTitle").textContent=y+"."+String(m+1).padStart(2,"0");
+WD.forEach(function(w){html+='<div class="dow">'+w+"</div>"});
+var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+for(var i=0;i<first;i++)html+='<div class="day blank"></div>';
+for(var n=1;n<=days;n++){
+var d=new Date(y,m,n),k=key(d),cls="day";
+if(d<START||d>END)cls+=" disabled";else if(d>now)cls+=" future";else cls+=completion[k]?" done":" undone";
+if(d.getTime()===selected.getTime())cls+=" selected";
+html+='<div class="'+cls+'" data-date="'+((d>=START&&d<=END)?k:"")+'">'+n+"</div>";
+}
+document.getElementById("cal").innerHTML=html;
+document.querySelectorAll("#cal [data-date]").forEach(function(el){el.onclick=function(){var p=el.dataset.date.split("-").map(Number);go(new Date(p[0],p[1]-1,p[2]))}});
+}
+function renderDdays(){
+var arr=DDAY.filter(function(x){return x.date>=now}).sort(function(a,b){return a.date-b.date});
+var box=document.getElementById("ddays");
+box.innerHTML="";
+arr.forEach(function(x){
+var diff=Math.round((new Date(x.date.getFullYear(),x.date.getMonth(),x.date.getDate())-now)/86400000);
+box.innerHTML+='<div class="card dday"><div class="name">'+(x.label||"&nbsp;")+'</div><div class="num" style="color:'+(diff<=30?"var(--red)":"#636366")+'">'+(diff===0?"D-DAY":"D-"+diff)+'</div><div class="small">'+showDate(x.date)+"</div></div>";
+});
+}
+function renderWeather(){
+document.getElementById("temp").value=data.weather.temp||"";
+document.getElementById("feel").value=data.weather.feel||"";
+var t=selected.getTime()===now.getTime();
+document.getElementById("tempTag").textContent=t?"자동":"";
+document.getElementById("feelTag").textContent=t?"자동":"";
+}
+function renderList(){
+var html="";
+ITEMS.forEach(function(item){
+var checked=!!data.items[item.id];
+html+='<div class="row '+(checked?"completed":"")+'"><div class="left"><span class="text">'+item.label+'</span></div><button class="check '+(checked?"on":"")+'" data-check="'+item.id+'"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"></polyline></svg></button></div>';
+});
+document.getElementById("list").innerHTML=html;
+document.querySelectorAll("[data-check]").forEach(function(el){el.onclick=function(){var id=el.dataset.check;data.items[id]=!data.items[id];save();loadCompletion();renderList();renderProgress();renderCalendar()}});
+}
+function renderProgress(){
+var n=0;ITEMS.forEach(function(x){if(data.items[x.id])n++});
+document.getElementById("progress").textContent=n+" / "+ITEMS.length+" 완료";
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function renderCustom(){
+var box=document.getElementById("custom");
+if(!data.custom.length){box.innerHTML='<div class="empty">추가한 할 일이 없어요</div>';return}
+box.innerHTML="";
+data.custom.forEach(function(c){
+box.innerHTML+='<div class="row '+(c.done?"completed":"")+'"><div class="left" data-custom="'+c.id+'"><span class="check '+(c.done?"on":"")+'"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"></polyline></svg></span><span class="text">'+esc(c.text)+'</span></div><button class="delete" data-delete="'+c.id+'">×</button></div>';
+});
+document.querySelectorAll("[data-custom]").forEach(function(el){el.onclick=function(){var c=data.custom.find(function(x){return x.id===el.dataset.custom});if(c)c.done=!c.done;save();renderCustom()}});
+document.querySelectorAll("[data-delete]").forEach(function(el){el.onclick=function(){data.custom=data.custom.filter(function(x){return x.id!==el.dataset.delete});save();renderCustom()}});
+}
+function getWeather(){
+if(selected.getTime()!==now.getTime())return;
+document.getElementById("weatherStatus").textContent="실시간 날씨 불러오는 중…";
+fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,apparent_temperature&timezone=Asia%2FSeoul",{cache:"no-store"})
+.then(function(r){if(!r.ok)throw new Error("weather");return r.json()})
+.then(function(j){if(!j.current)throw new Error("weather");data.weather.temp=Math.round(j.current.temperature_2m*10)/10;data.weather.feel=Math.round(j.current.apparent_temperature*10)/10;save();renderWeather();document.getElementById("weatherStatus").textContent="서울 기준 · 실시간 현재값"})
+.catch(function(){document.getElementById("weatherStatus").textContent="날씨 자동 조회 실패 · 직접 입력 가능"});
+}
+function go(d){
+selected=new Date(Math.max(START.getTime(),Math.min(END.getTime(),d.getTime())));
+month=new Date(selected.getFullYear(),selected.getMonth(),1);
+data=load(key(selected));
+if(!data.items)data.items={};if(!data.weather)data.weather={temp:"",feel:""};if(!data.custom)data.custom=[];
+renderDate();renderCalendar();renderWeather();renderList();renderProgress();renderCustom();getWeather();
+}
+document.getElementById("prev").onclick=function(){var d=new Date(selected);d.setDate(d.getDate()-1);go(d)};
+document.getElementById("next").onclick=function(){var d=new Date(selected);d.setDate(d.getDate()+1);go(d)};
+document.getElementById("cmPrev").onclick=function(){if(month.getMonth()>7){month=new Date(2026,7,1);renderCalendar()}};
+document.getElementById("cmNext").onclick=function(){if(month.getMonth()<8){month=new Date(2026,8,1);renderCalendar()}};
+document.getElementById("temp").oninput=function(e){data.weather.temp=e.target.value;save()};
+document.getElementById("feel").oninput=function(e){data.weather.feel=e.target.value;save()};
+document.getElementById("add").onclick=function(){var input=document.getElementById("todo"),text=input.value.trim();if(!text)return;data.custom.push({id:String(Date.now()),text:text,done:false});input.value="";save();renderCustom()};
+document.getElementById("todo").onkeydown=function(e){if(e.key==="Enter")document.getElementById("add").click()};
+
+loadCompletion();renderDdays();go(selected);
+})();
+</script>
+</body>
+</html>
